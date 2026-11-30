@@ -137,7 +137,7 @@ abbr br 'brew uninstall'
 abbr bl 'brew list'
 abbr bo 'brew outdated'
 abbr bu 'brew upgrade'
-abbr bb 'brew bundle -g cleanup && brew bundle -g install'
+abbr bb 'brew bundle -g install && brew bundle -g cleanup'
 abbr t tmux
 abbr ta 'tmux attach'
 abbr tan 'tmux new-session -As main'
