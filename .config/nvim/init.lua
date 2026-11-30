@@ -165,6 +165,7 @@ do -- Keymaps
 	vim.keymap.set("i", "<C-a>", "<Esc>ggVG", { silent = true })
 	vim.keymap.set("n", "<C-d>", "<C-d>zz", { silent = true })
 	vim.keymap.set("n", "<C-u>", "<C-u>zz", { silent = true })
+	vim.keymap.set("n", "<C-c>", "ZZ", { silent = true })
 
 	vim.keymap.set("n", "<C-Left>", "<C-w>h", { silent = true })
 	vim.keymap.set("n", "<C-Right>", "<C-w>l", { silent = true })
