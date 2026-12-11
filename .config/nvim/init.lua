@@ -15,7 +15,7 @@ do -- Autocommands
 
 	vim.api.nvim_create_autocmd("FileType", {
 		callback = function()
-			vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+			vim.opt_local.formatoptions = vim.opt_local.formatoptions - { "c", "r", "o" }
 		end,
 		desc = "Don't continue comments on newlines",
 	})
@@ -36,12 +36,9 @@ do -- Autocommands
 		desc = "Close command-line window with <q>",
 	})
 
-	-- TODO: neovim 0.13+
-	-- vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
-	vim.api.nvim_create_autocmd("TextYankPost", {
+	vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
 		callback = function()
-			vim.highlight.on_yank()
-			-- vim.hl.hl_op({ higroup = "Visual", timeout = 300 })
+			vim.hl.hl_op({ higroup = "Visual", timeout = 300 })
 		end,
 		desc = "Highlight text briefly after yanking",
 	})
@@ -99,14 +96,12 @@ do -- Commands
 	end, { desc = "Reindent with spaces" })
 
 	vim.api.nvim_create_user_command("PackSync", function()
-		local inactive = vim.iter(vim.pack.get(nil, { info = false }))
-			:filter(function(x)
-				return not x.active
-			end)
-			:map(function(x)
-				return x.spec.name
-			end)
-			:totable()
+		local inactive = {}
+		for _, plugin in ipairs(vim.pack.get(nil, { info = false })) do
+			if not plugin.active then
+				table.insert(inactive, plugin.spec.name)
+			end
+		end
 		if #inactive > 0 then
 			vim.pack.del(inactive)
 		end
@@ -124,14 +119,13 @@ do -- Commands
 		desc = "Update plugins",
 		nargs = "*",
 		complete = function(arglead)
-			return vim.iter(vim.pack.get(nil, { info = false }))
-				:map(function(plugin)
-					return plugin.spec.name
-				end)
-				:filter(function(name)
-					return vim.startswith(name, arglead)
-				end)
-				:totable()
+			local names = {}
+			for _, plugin in ipairs(vim.pack.get(nil, { info = false })) do
+				if vim.startswith(plugin.spec.name, arglead) then
+					table.insert(names, plugin.spec.name)
+				end
+			end
+			return names
 		end,
 	})
 end
@@ -769,14 +763,6 @@ do -- nvim-lspconfig
 		severity_sort = true,
 		float = { source = true },
 		underline = { severity = { min = vim.diagnostic.severity.WARN } },
-	})
-
-	-- TODO: remove once https://github.com/neovim/neovim/commit/31626aed411147fd213a36fc5a6e0f1418b025d6 is released
-	vim.api.nvim_create_autocmd("FileType", {
-		pattern = "robot",
-		callback = function()
-			vim.bo.commentstring = "# %s"
-		end,
 	})
 
 	vim.api.nvim_create_autocmd("LspAttach", {
