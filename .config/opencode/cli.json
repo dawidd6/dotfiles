@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "session": {
+    "sidebar": "hide",
+    "thinking": "show",
+    "markdown": "rendered",
+    "grouping": "auto",
+    "verbosity": "low",
+    "permissions": "prompt"
+  },
+  "tabs": {
+    "mode": "off",
+    "scope": "cwd",
+    "layout": "horizontal",
+    "indicators": "status"
+  },
+  "terminal": {
+    "copy": "manual"
+  },
+  "keybinds": {
+    "prompt.editor": "ctrl+g",
+    "session.first": "home,alt+home"
+  }
+}
